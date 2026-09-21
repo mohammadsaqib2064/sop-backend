@@ -1,4 +1,3 @@
-// Check if user has required role(s)
 const checkRole = (...roles) => {
   return (req, res, next) => {
     if (!req.user) {

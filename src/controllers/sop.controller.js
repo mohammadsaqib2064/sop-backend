@@ -6,8 +6,6 @@ const Approval = require('../models/Approval');
 // Get all SOPs based on role
 const getAllSOPs = async (req, res) => {
   try {
-    console.log('GetAllSOPs - req.user:', req.user);
-    
     if (!req.user) {
       return res.status(401).json({
         success: false,
@@ -16,8 +14,6 @@ const getAllSOPs = async (req, res) => {
     }
     
     const { role, department } = req.user;
-    console.log('GetAllSOPs - role:', role, 'department:', department);
-    
     let query = {};
 
     // Filter based on role
@@ -77,25 +73,20 @@ const getAllSOPs = async (req, res) => {
       }
     }
 
-    console.log('GetAllSOPs - Final query:', query);
-
     const sops = await SOP.find(query)
       .populate('departmentId', 'name icon')
       .populate('createdBy', 'name')
       .sort({ sopNumber: 1 });
-
-    console.log('GetAllSOPs - Found sops:', sops.length);
 
     res.json({
       success: true,
       data: sops
     });
   } catch (error) {
-    console.error('Get SOPs error:', error);
+    console.error('Get SOPs error:', error.message);
     res.status(500).json({
       success: false,
-      message: 'Server error while fetching SOPs',
-      error: error.message
+      message: 'Server error while fetching SOPs'
     });
   }
 };

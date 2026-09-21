@@ -1,14 +1,12 @@
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 
-// Generate JWT token
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, {
     expiresIn: '30d'
   });
 };
 
-// Register new user
 const register = async (req, res) => {
   try {
     const { name, password, role, department } = req.body;
@@ -22,7 +20,6 @@ const register = async (req, res) => {
 
     const safeName = String(name).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-    // Check if user already exists
     const existingUser = await User.findOne({
       name: { $regex: `^${safeName}$`, $options: 'i' }
     });
@@ -33,7 +30,6 @@ const register = async (req, res) => {
       });
     }
 
-    // Create user with isApproved: false
     const user = await User.create({
       name: String(name).trim(),
       password,
@@ -60,7 +56,6 @@ const register = async (req, res) => {
   }
 };
 
-// Login user
 const login = async (req, res) => {
   try {
     const { name, password } = req.body;
@@ -74,7 +69,6 @@ const login = async (req, res) => {
 
     const safeName = String(name).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-    // Check if user exists
     const user = await User.findOne({
       name: { $regex: `^${safeName}$`, $options: 'i' }
     });
@@ -85,7 +79,6 @@ const login = async (req, res) => {
       });
     }
 
-    // Check if user is approved
     if (!user.isApproved) {
       return res.status(401).json({
         success: false,
@@ -93,7 +86,6 @@ const login = async (req, res) => {
       });
     }
 
-    // Check password
     const isMatch = await user.comparePassword(password);
     if (!isMatch) {
       return res.status(401).json({
@@ -102,7 +94,6 @@ const login = async (req, res) => {
       });
     }
 
-    // Generate token
     const token = generateToken(user._id);
 
     res.json({

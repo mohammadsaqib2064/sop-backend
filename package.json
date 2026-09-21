@@ -18,12 +18,5 @@
   "devDependencies": {
     "nodemon": "^3.0.1"
   },
-  "keywords": [
-    "sop",
-    "management",
-    "sop-web-application",
-    "backend"
-  ],
-  "author": "SOP-Web Application Team",
   "license": "MIT"
 }
