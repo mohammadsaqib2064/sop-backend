@@ -92,7 +92,7 @@ JSON bodies and errors use `{ success, message?, data? }`.
 - Login compares the password with bcrypt and signs a JWT (`id` claim) with `JWT_SECRET`, expiry **30 days**.
 - `auth` middleware loads the user without the password field.
 - Register is public; the account cannot log in until an admin approves it.
-- `GET /api/departments` is currently unauthenticated (see remaining recommendations below).
+- `GET /api/departments` is currently unauthenticated.
 
 ## Database
 
