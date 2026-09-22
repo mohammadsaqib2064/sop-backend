@@ -26,7 +26,7 @@ Implemented in this repo:
 - Content edits on an SOP clear existing votes and set status back to `pending`
 - `GET /health` for process liveness
 
-Not implemented here: email, file uploads, password reset, refresh tokens, or a seed script.
+Not implemented here: email, file uploads, password reset, refresh tokens, or a seed script. There is no default admin or demo password in this codebase.
 
 ## Tech stack
 
