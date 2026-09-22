@@ -22,6 +22,11 @@ const corsOptions = {
     const requestOrigin = normalizeOrigin(origin);
     if (allowedOrigins.includes(requestOrigin)) return callback(null, true);
     if (/^http:\/\/localhost:\d+$/.test(requestOrigin)) return callback(null, true);
+    // This project's Vercel frontend only: sop-frontend.vercel.app and
+    // sop-frontend-<hash>-<team>.vercel.app / sop-frontend-*.vercel.app
+    if (/^https:\/\/sop-frontend(-[a-z0-9]+)*\.vercel\.app$/.test(requestOrigin)) {
+      return callback(null, true);
+    }
     return callback(new Error('Not allowed by CORS'));
   },
   credentials: true,

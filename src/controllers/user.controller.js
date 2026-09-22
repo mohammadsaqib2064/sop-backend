@@ -74,6 +74,14 @@ const changeUserRole = async (req, res) => {
       });
     }
 
+    // Admin accounts cannot be demoted (prevents delete-via-role-change)
+    if (user.role === 'admin' && role !== 'admin') {
+      return res.status(403).json({
+        success: false,
+        message: 'Admin accounts cannot have their role changed'
+      });
+    }
+
     user.role = role;
     await user.save();
 
@@ -112,6 +120,14 @@ const deleteUser = async (req, res) => {
       return res.status(404).json({
         success: false,
         message: 'User not found'
+      });
+    }
+
+    // Admin accounts can never be deleted (by anyone, including other admins)
+    if (user.role === 'admin') {
+      return res.status(403).json({
+        success: false,
+        message: 'Admin accounts cannot be deleted'
       });
     }
 
